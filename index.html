@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 세계일보 HRD 전략</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #0f2342 0%, #1a3a52 50%, #0d2d4a 100%);
+            color: #333;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 70px 80px;
+            overflow-y: auto;
+            animation: slideEnter 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            background: white;
+            opacity: 0;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 1;
+            z-index: 10;
+        }
+
+        @keyframes slideEnter {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #003d7a 0%, #005ca8 30%, #ff6b35 70%, #003d7a 100%);
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .slide.title-slide {
+            background: linear-gradient(135deg, #003d7a 0%, #1e3c72 50%, #0d2d4a 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0;
+        }
+
+        .slide.title-slide::before {
+            display: none;
+        }
+
+        .slide h1 {
+            font-size: 3.5rem;
+            color: #003d7a;
+            margin-bottom: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            animation: fadeInUp 0.7s ease-out 0.15s both;
+            line-height: 1.2;
+        }
+
+        .slide.title-slide h1 {
+            color: white;
+            font-size: 4.2rem;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+
+        .slide h2 {
+            font-size: 2.6rem;
+            color: #003d7a;
+            margin-bottom: 35px;
+            font-weight: 700;
+            animation: fadeInUp 0.7s ease-out 0.15s both;
+        }
+
+        .slide.title-slide h2 {
+            color: #b8d4e8;
+            font-size: 1.8rem;
+            font-weight: 300;
+            animation: fadeInUp 0.7s ease-out 0.35s both;
+            margin-bottom: 40px;
+        }
+
+        .slide h3 {
+            font-size: 1.4rem;
+            color: #005ca8;
+            margin: 22px 0 16px 0;
+            font-weight: 600;
+            animation: fadeInUp 0.7s ease-out both;
+        }
+
+        .slide p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+            animation: fadeInUp 0.7s ease-out both;
+        }
+
+        .slide.title-slide p {
+            color: #e8e8e8;
+            font-size: 1.2rem;
+            animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+
+        /* 카드 레이아웃 */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #fafbfc 0%, #f5f7fa 100%);
+            padding: 32px;
+            border-radius: 14px;
+            border-left: 5px solid #005ca8;
+            animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: all 0.35s cubic-bezier(0.4, 0.0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(0, 61, 122, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(0, 92, 168, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 40px rgba(0, 61, 122, 0.18);
+            border-left-color: #ff6b35;
+        }
+
+        .card h3 {
+            color: #003d7a;
+            margin-bottom: 8px;
+            font-size: 1.35rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card .subtitle {
+            color: #ff6b35;
+            font-size: 0.92rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card ul {
+            list-style: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card li {
+            padding: 8px 0 8px 22px;
+            position: relative;
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .card li:before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #005ca8;
+            font-size: 0.6rem;
+        }
+
+        /* 통계 카드 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #003d7a 0%, #005ca8 100%);
+            color: white;
+            padding: 38px 24px;
+            border-radius: 14px;
+            text-align: center;
+            animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 24px rgba(0, 61, 122, 0.25);
+            transition: all 0.35s cubic-bezier(0.4, 0.0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0, 61, 122, 0.35);
+        }
+
+        .stat-card .number {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-card .label {
+            font-size: 0.98rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.6s ease-out 0.25s both;
+            position: relative;
+            z-index: 2;
+            font-weight: 500;
+        }
+
+        /* 강조 박스 */
+        .highlight-box {
+            background: linear-gradient(90deg, #fffaf0 0%, #fff5e6 100%);
+            border-left: 4px solid #ff9800;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 10px;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+            box-shadow: 0 2px 12px rgba(255, 107, 53, 0.08);
+        }
+
+        .highlight-box h4 {
+            color: #ff6b35;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .highlight-box p {
+            color: #333;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .highlight-box ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .highlight-box li {
+            padding: 6px 0 6px 22px;
+            position: relative;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .highlight-box li:before {
+            content: '▪';
+            position: absolute;
+            left: 5px;
+            color: #ff6b35;
+        }
+
+        /* 타임라인 */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin: 45px 0;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #005ca8 0%, transparent 100%);
+            animation: slideInDown 0.8s ease-out;
+            z-index: 1;
+        }
+
+        .timeline-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .timeline-circle {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #003d7a 0%, #005ca8 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(0, 61, 122, 0.3);
+            transition: all 0.3s ease;
+            animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .timeline-item:hover .timeline-circle {
+            transform: scale(1.12);
+            box-shadow: 0 10px 28px rgba(0, 61, 122, 0.4);
+        }
+
+        .timeline-label {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #003d7a;
+            margin-bottom: 10px;
+        }
+
+        .timeline-desc {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* 콘텐츠 섹션 */
+        .content-section {
+            margin: 25px 0;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .content-section h3 {
+            margin-top: 28px;
+            margin-bottom: 14px;
+        }
+
+        .content-section ul {
+            list-style: none;
+        }
+
+        .content-section li {
+            padding: 10px 0 10px 28px;
+            position: relative;
+            font-size: 0.98rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .content-section li:before {
+            content: '▪';
+            position: absolute;
+            left: 5px;
+            color: #005ca8;
+        }
+
+        /* 두 열 레이아웃 */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 25px 0;
+        }
+
+        .column {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .column ul {
+            list-style: none;
+        }
+
+        .column li {
+            padding: 10px 0 10px 22px;
+            position: relative;
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .column li:before {
+            content: '▪';
+            position: absolute;
+            left: 0;
+            color: #005ca8;
+        }
+
+        /* 네비게이션 */
+        .nav-container {
+            position: fixed;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 14px;
+            z-index: 1000;
+            animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #003d7a 0%, #005ca8 100%);
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            box-shadow: 0 6px 20px rgba(0, 61, 122, 0.3);
+            letter-spacing: 0.3px;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #005ca8 0%, #0073d4 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 61, 122, 0.4);
+        }
+
+        .nav-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* 슬라이드 카운터 */
+        .slide-counter {
+            position: fixed;
+            top: 25px;
+            right: 35px;
+            color: #003d7a;
+            font-size: 1rem;
+            font-weight: 600;
+            background: white;
+            padding: 10px 22px;
+            border-radius: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            animation: fadeInUp 0.7s ease-out;
+            letter-spacing: 0.3px;
+        }
+
+        .logo {
+            position: fixed;
+            top: 25px;
+            left: 35px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #003d7a;
+            background: white;
+            padding: 10px 22px;
+            border-radius: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            animation: fadeInUp 0.7s ease-out;
+            letter-spacing: -0.5px;
+        }
+
+        /* 반응형 */
+        @media (max-width: 1400px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .slide h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .cards-grid, .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .slide {
+                padding: 60px 50px;
+            }
+
+            .slide h1 {
+                font-size: 2.5rem;
+            }
+
+            .slide h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .slide {
+                padding: 50px 30px;
+            }
+
+            .slide h1 {
+                font-size: 2rem;
+            }
+
+            .slide h2 {
+                font-size: 1.5rem;
+            }
+
+            .nav-container {
+                bottom: 20px;
+                gap: 10px;
+            }
+
+            .nav-btn {
+                padding: 10px 18px;
+                font-size: 0.85rem;
+            }
+
+            .logo, .slide-counter {
+                font-size: 0.9rem;
+                padding: 8px 16px;
+            }
+
+            .timeline {
+                flex-direction: column;
+            }
+
+            .timeline::before {
+                left: 30px;
+                top: 0;
+                bottom: 0;
+                width: 2px;
+                height: auto;
+            }
+
+            .timeline-item {
+                margin-left: 50px;
+                text-align: left;
+                padding: 25px 0;
+            }
+
+            .timeline-circle {
+                margin-left: -50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">📰</div>
+    <div class="slide-counter"><span id="current">1</span> / <span id="total">25</span></div>
+
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <h1>2026 세계일보 HRD</h1>
+            <h2>인재 육성으로 함께 성장하는 미래</h2>
+            <p>총무국 인사관리팀</p>
+        </div>
+
+        <!-- Slide 2: 세계일보 인재상 -->
+        <div class="slide">
+            <h2>1. 세계일보 인재상</h2>
+            <p style="margin-bottom: 30px; color: #999; font-size: 1rem;">핵심 가치 3대 사시 및 사지를 중심한 인재</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>🌍 애천(愛天)</h3>
+                    <div class="subtitle">조국통일의 정론</div>
+                    <ul>
+                        <li>통일의 당위성 및 소명 의식 고취</li>
+                        <li>자유민주적 평화 통일 추구</li>
+                        <li>동북아·세계평화에 기여</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>👥 애인(愛人)</h3>
+                    <div class="subtitle">민족정기의 발양</div>
+                    <ul>
+                        <li>민족의 전통 계승과 발전</li>
+                        <li>문화적 자긍심과 독창성</li>
+                        <li>열린 민족주의 지향</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🏛️ 애국(愛國)</h3>
+                    <div class="subtitle">도의세계의 구현</div>
+                    <ul>
+                        <li>도덕성 및 공동체 의식 회복</li>
+                        <li>약자 보호 및 사회정의</li>
+                        <li>자연과의 조화로운 공존</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: 4대 핵심 전략 -->
+        <div class="slide">
+            <h2>2. HRD 4대 핵심 전략</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>① 핵심가치</h3>
+                    <div class="subtitle">중심 인재 양성</div>
+                    <ul>
+                        <li>창간 이념 교육 강화</li>
+                        <li>KPI에 핵심가치 반영</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>② 역량 강화</h3>
+                    <div class="subtitle">지속 성장 추진</div>
+                    <ul>
+                        <li>AI 활용 교육</li>
+                        <li>실무 적용 고도화</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>③ 직무 전문성</h3>
+                    <div class="subtitle">맞춤형 심화</div>
+                    <ul>
+                        <li>직무 특성 고려</li>
+                        <li>심화 교육 제공</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 20px; max-width: 400px;">
+                <h3>④ 리더십 함양</h3>
+                <div class="subtitle">직급별 교육</div>
+                <ul>
+                    <li>직급별 맞춤 교육</li>
+                    <li>임원 역량강화</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 4: HRD 목표 -->
+        <div class="slide">
+            <h2>3. HRD 목표</h2>
+            <div class="content-section">
+                <h3>① 전사적 시너지 및 조직 역량 강화</h3>
+                <ul>
+                    <li>창간 이념과 직무 교육 확대로 가치 공유</li>
+                    <li>개인 역량 성장으로 조직 역량 강화</li>
+                </ul>
+            </div>
+            <div class="content-section">
+                <h3>② AX(AI Transformation) 조직 구축</h3>
+                <ul>
+                    <li>직급 체계 단순화 및 순환근무</li>
+                    <li>전문 분야 육성을 통한 인재 양성</li>
+                </ul>
+            </div>
+            <div class="content-section">
+                <h3>③ 합리적 평가와 보상 (신상필벌)</h3>
+                <ul>
+                    <li>공정한 평가 시스템으로 확실한 보상 제공</li>
+                    <li>우수 인력 유출 방지 및 경쟁력 확보</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 5: 2026 교육 개요 -->
+        <div class="slide">
+            <h2>4. 2026년 교육 개요</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">187명</div>
+                    <div class="label">기자직</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">54명</div>
+                    <div class="label">관리직</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">30명</div>
+                    <div class="label">영업직</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">6명</div>
+                    <div class="label">임원</div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <h4>📅 교육 기간: 연중 실시 (1~3일/강좌)</h4>
+                <p>기자직: 언론진흥재단 | 관리직·영업직: 생산성본부(TRIZ·ASIT)</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: 인재 육성 로드맵 -->
+        <div class="slide">
+            <h2>5. 인재 육성 로드맵</h2>
+            <div class="content-section">
+                <h3>직무군 및 인원</h3>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0;">
+                    <div class="card" style="text-align: center; border: none; background: linear-gradient(135deg, #f0f4fa 0%, #e8f1ff 100%);">
+                        <div style="font-size: 2.2rem; font-weight: 800; color: #003d7a;">6명</div>
+                        <div style="color: #666; font-size: 0.95rem; margin-top: 8px;">임원</div>
+                    </div>
+                    <div class="card" style="text-align: center; border: none; background: linear-gradient(135deg, #f0f4fa 0%, #e8f1ff 100%);">
+                        <div style="font-size: 2.2rem; font-weight: 800; color: #003d7a;">187명</div>
+                        <div style="color: #666; font-size: 0.95rem; margin-top: 8px;">기자직</div>
+                    </div>
+                    <div class="card" style="text-align: center; border: none; background: linear-gradient(135deg, #f0f4fa 0%, #e8f1ff 100%);">
+                        <div style="font-size: 2.2rem; font-weight: 800; color: #003d7a;">54명</div>
+                        <div style="color: #666; font-size: 0.95rem; margin-top: 8px;">관리직</div>
+                    </div>
+                    <div class="card" style="text-align: center; border: none; background: linear-gradient(135deg, #f0f4fa 0%, #e8f1ff 100%);">
+                        <div style="font-size: 2.2rem; font-weight: 800; color: #003d7a;">30명</div>
+                        <div style="color: #666; font-size: 0.95rem; margin-top: 8px;">영업직</div>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <h4>💡 지원 사항</h4>
+                <p>연 1회 필수 참석(최소 2일) | 교육참여 시 평가 가점반영 | 추가 교육비 지원</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: 순환 근무 로드맵 -->
+        <div class="slide">
+            <h2>6. 3단계 순환 근무 로드맵</h2>
+            <p style="margin-bottom: 35px; color: #999;">저연차 기반 형성부터 최고 경영진 의사결정까지</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-circle">1</div>
+                    <div class="timeline-label">저연차</div>
+                    <div class="timeline-desc">부서 순환<br/>기초 역량 확보</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-circle">2</div>
+                    <div class="timeline-label">중간관리자</div>
+                    <div class="timeline-desc">실무 강화<br/>리더십 개발</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-circle">3</div>
+                    <div class="timeline-label">임원</div>
+                    <div class="timeline-desc">전략 수립<br/>의사결정</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: 맞춤형 교육 로드맵 -->
+        <div class="slide">
+            <h2>7. 직무별 맞춤형 교육 로드맵</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-circle">①</div>
+                    <div class="timeline-label">저연차</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-circle">②</div>
+                    <div class="timeline-label">차장급</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-circle">③</div>
+                    <div class="timeline-label">보직자</div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <h4>📚 기자직 교육 과정</h4>
+                <p>기사작성법 → 전문역량강화 → 콘텐츠전략 | AI활용 → AI저널리즘 고도화</p>
+            </div>
+        </div>
+
+        <!-- Slide 9-24: 상세 교육 프로그램 -->
+        <div class="slide">
+            <h2>8-1. 공통 교육</h2>
+            <div class="highlight-box">
+                <h4>📌 대상: 전 직원 (상시 진행)</h4>
+            </div>
+            <div class="content-section">
+                <h3>주요 교육 내용</h3>
+                <ul>
+                    <li><strong>창간이념교육:</strong> 연중 실시</li>
+                    <li><strong>생성형AI교육:</strong> 특강 5회, 바이브코딩</li>
+                    <li><strong>TRIZ/ASIT:</strong> TRIZ 교육 예정</li>
+                    <li><strong>법정의무교육:</strong> 개인정보보호, 성희롱예방 등</li>
+                    <li><strong>리더십교육:</strong> 팀문화, 브릿지리더십, 보고스킬</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 10 -->
+        <div class="slide">
+            <h2>8-2. 신규 입사자 교육</h2>
+            <div class="highlight-box">
+                <h4>📌 대상: 신규 입사자 (경력/신입)</h4>
+            </div>
+            <div class="content-section">
+                <h3>공통 교육 (7일)</h3>
+                <ul>
+                    <li>각 부서 소개 및 창간이념 교육</li>
+                    <li>TRIZ, AI, 법정의무교육</li>
+                    <li>기타 특강</li>
+                </ul>
+            </div>
+            <div class="content-section">
+                <h3>직무 교육</h3>
+                <ul>
+                    <li>경력: 부서 발령 후 자체 진행</li>
+                    <li>신입(공채): 언론진흥재단 위탁교육(2주)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 11 -->
+        <div class="slide">
+            <h2>8-4. 창간 이념 교육</h2>
+            <div class="highlight-box">
+                <h4>📌 대상: 전 직원</h4>
+                <h4>📌 기간: 2~3일 (연중 실시)</h4>
+            </div>
+            <div class="content-section">
+                <h3>교육 내용</h3>
+                <ul>
+                    <li>창간이념 교육 (워크숍 함께)</li>
+                    <li>한민족선민대서사시 특강</li>
+                    <li>외부 특강</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 12 -->
+        <div class="slide">
+            <h2>8-5. 임원 교육</h2>
+            <div class="highlight-box">
+                <h4>📌 대상: 임원</h4>
+            </div>
+            <div class="content-section">
+                <h3>주요 과정</h3>
+                <ul>
+                    <li>[Leader's 클래식] 리더 역량강화 (3일)</li>
+                    <li>임원 핵심역량 올인원 (2일)</li>
+                    <li>AI 전략기획 역량향상 (1일)</li>
+                    <li>AI활용 업무역량 강화 (1일)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 13 -->
+        <div class="slide">
+            <h2>8-6. 기자직 교육</h2>
+            <div class="highlight-box">
+                <h4>📌 대상: 콘텐츠 부서</h4>
+                <h4>📌 기관: 언론진흥재단</h4>
+            </div>
+            <div class="content-section">
+                <h3>주요 과정</h3>
+                <ul>
+                    <li>국제이슈 아카데미</li>
+                    <li>인터뷰하기 A-Z</li>
+                    <li>AI이슈 톺아보기</li>
+                    <li>디지털뉴스 전문연수</li>
+                    <li>AI 시대 저널리즘</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 14 -->
+        <div class="slide">
+            <h2>8-7. 경영기획 교육</h2>
+            <div class="highlight-box">
+                <h4>📌 대상: 전략팀, 기획팀, 총무국</h4>
+            </div>
+            <div class="content-section">
+                <h3>주요 과정</h3>
+                <ul>
+                    <li>예산관리전문가 양성 (4일)</li>
+                    <li>전략기획전문가 양성 (4일)</li>
+                    <li>경영기획실무 (3일)</li>
+                    <li>예산관리실무 (3일)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 15 -->
+        <div class="slide">
+            <h2>8-8. HR/총무 교육</h2>
+            <div class="highlight-box">
+                <h4>📌 대상: 기획팀, 인사관리팀</h4>
+            </div>
+            <div class="content-section">
+                <h3>주요 과정</h3>
+                <ul>
+                    <li>KPI 도출과 활용 실무</li>
+                    <li>총무 업무 종합</li>
+                    <li>[DX&AI] 조직문화 진단</li>
+                    <li>HR 업무 효율화 (ChatGPT)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 16 -->
+        <div class="slide">
+            <h2>8-9. 회계(재무) 교육</h2>
+            <div class="highlight-box">
+                <h4>📌 대상: 기획팀, 재경팀</h4>
+            </div>
+            <div class="content-section">
+                <h3>주요 과정</h3>
+                <ul>
+                    <li>기업회계실무종합 (4일)</li>
+                    <li>신입사원 회계기초</li>
+                    <li>중간관리자 회계기본</li>
+                    <li>계정과목별 회계처리</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 17 -->
+        <div class="slide">
+            <h2>8-10. 영업 교육</h2>
+            <div class="highlight-box">
+                <h4>📌 대상: 광고국, 독자서비스국, 디지털사업부</h4>
+            </div>
+            <div class="content-section">
+                <h3>주요 과정</h3>
+                <ul>
+                    <li>영업기획실무 (AI활용, 3일)</li>
+                    <li>영업사원역량강화 (3일)</li>
+                    <li>ChatGPT 영업고객관리</li>
+                    <li>영업 상담 스킬</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 18 -->
+        <div class="slide">
+            <h2>8-11. 신사업(행사) 교육</h2>
+            <div class="highlight-box">
+                <h4>📌 대상: 전략팀, 기획팀, 대외협력국</h4>
+            </div>
+            <div class="content-section">
+                <h3>주요 과정</h3>
+                <ul>
+                    <li>신성장동력발굴 및 사업다각화</li>
+                    <li>비즈니스모델 발굴</li>
+                    <li>AI 기반 신규사업 개발</li>
+                    <li>사업계획서 작성</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 19 -->
+        <div class="slide">
+            <h2>9. 신규입사자 직무 교육</h2>
+            <div class="two-column">
+                <div class="column">
+                    <h3>재경팀</h3>
+                    <ul>
+                        <li>기초회계 역량</li>
+                        <li>업무필수지식</li>
+                        <li>비용관리</li>
+                        <li>ERP활용</li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h3>기획팀</h3>
+                    <ul>
+                        <li>문서기반 업무이해</li>
+                        <li>보고서 작성</li>
+                        <li>예산 집행 프로세스</li>
+                        <li>그룹웨어</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 20 -->
+        <div class="slide">
+            <h2>10. 공통교육 검토사항</h2>
+            <div class="content-section">
+                <h3>승진자 교육</h3>
+                <ul>
+                    <li>대상: 차장대우, 부장대우 승진자</li>
+                    <li>내용: 창간이념(4시간) + 리더십(2시간)</li>
+                </ul>
+            </div>
+            <div class="content-section">
+                <h3>사내 강사 제도</h3>
+                <ul>
+                    <li>모집: 5명~10명</li>
+                    <li>강사료: 시간당 10~15만원</li>
+                    <li>내용: 기사작성, 회계, ERP, 그룹웨어</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 21 -->
+        <div class="slide">
+            <h2>해외연수 (1/2)</h2>
+            <p style="margin-bottom: 25px; color: #999;">선진국의 혁신 현장을 직접 체험</p>
+            <div class="highlight-box">
+                <h4>1월 | [미국-라스베가스] KPC-CES 2026</h4>
+                <p>최신 글로벌 트렌드 학습 | 혁신 기업 벤치마킹</p>
+            </div>
+            <div class="highlight-box">
+                <h4>3월 | [미국-산호세] NVIDIA GTC 2026</h4>
+                <p>AI·컴퓨팅 미래 비전 | 혁신 기업 벤치마킹</p>
+            </div>
+            <div class="highlight-box">
+                <h4>5월 | [미국-로스앤젤레스] ATD 2026</h4>
+                <p>글로벌 HR 혁신 | HR 우수 기업 벤치마킹</p>
+            </div>
+        </div>
+
+        <!-- Slide 22 -->
+        <div class="slide">
+            <h2>해외연수 (2/2)</h2>
+            <div class="highlight-box">
+                <h4>9월 | [중국-상해·항저우] 이노베이션 프론티어</h4>
+                <p>디지털 전환 | 스마트 제조 사례</p>
+            </div>
+            <div class="highlight-box">
+                <h4>10월 | [유럽-프랑스, 네덜란드] ESG 벤치마킹</h4>
+                <p>ESG 경영 전략 | 규제 대응</p>
+            </div>
+            <div class="highlight-box">
+                <h4>11월 | [미국-텍사스, 시애틀] AI 지식경영</h4>
+                <p>APQC 교육 | M7 기업 벤치마킹</p>
+            </div>
+        </div>
+
+        <!-- Slide 23 -->
+        <div class="slide">
+            <h2>2026 교육 계획</h2>
+            <div class="highlight-box">
+                <h4>💰 예산</h4>
+                <p>2026년 교육 예산 내 집행 예정</p>
+            </div>
+            <div class="highlight-box">
+                <h4>🔄 고용보험 환급</h4>
+                <p>환급과정 활용으로 교육비 일부 환급 가능</p>
+            </div>
+            <div class="highlight-box">
+                <h4>👥 인원 배분</h4>
+                <p>부서별 상황에 맞게 탄력적으로 진행</p>
+            </div>
+        </div>
+
+        <!-- Slide 24 -->
+        <div class="slide">
+            <h2>주요 추진사항</h2>
+            <div class="content-section">
+                <h3>기자직 교육</h3>
+                <ul>
+                    <li>언론진흥재단 교육 활용 (5월 중 안내)</li>
+                </ul>
+            </div>
+            <div class="content-section">
+                <h3>관리직·영업직 교육</h3>
+                <ul>
+                    <li>생산성본부(TRIZ·ASIT) 또는 추가 검토</li>
+                </ul>
+            </div>
+            <div class="content-section">
+                <h3>교육 평가</h3>
+                <ul>
+                    <li>참여 시 평가에 가점 반영</li>
+                    <li>승진자 반영 조건 충족</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 25: Closing -->
+        <div class="slide title-slide">
+            <h1>함께 성장하는<br/>세계일보</h1>
+            <p style="font-size: 1.15rem; margin-top: 30px; line-height: 1.8;">
+                창간이념 기반 인재 육성<br/>
+                역량 있는 전문가 양성<br/>
+                글로벌 경쟁력의 미래 실현
+            </p>
+        </div>
+    </div>
+
+    <div class="nav-container">
+        <button class="nav-btn" onclick="previousSlide()">← 이전</button>
+        <button class="nav-btn" onclick="nextSlide()">다음 →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        document.getElementById('total').textContent = totalSlides;
+    </script>
+</body>
+</html>
